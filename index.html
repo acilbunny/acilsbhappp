@@ -299,7 +299,15 @@
       }, 2400);
     }
 
+    const SECRET_PIN = 'anakanakbundaisana';
+
     function openLetter() {
+      const inputPin = prompt('Masukkan kode rahasia Anak Bunda Bhappp:');
+      if (inputPin === null) return;
+      if (inputPin.trim() !== SECRET_PIN) {
+        showToast('Kode rahasia salah! fix bukan personil😂.');
+        return;
+      }
       envelopeSection.classList.add('hidden');
       letterSection.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
